@@ -1,4 +1,4 @@
-# 필체크 (PillCheck) MVP 구현 및 검증 종합 리포트
+# 필체크 (PillCheck) 구현 및 검증 종합 리포트
 
 ## 1. PRD 관련 핵심 문장 (v1.0 발췌)
 
@@ -85,3 +85,32 @@ No issues found! (ran in 0.8s)
   ```
 - 현재 워크스페이스(`c:\Users\user\flutter_apps\A\week12_app2`)는 **Git 저장소로 초기화되어 있지 않아 커밋 해시 및 커밋 링크가 존재하지 않습니다.**
 - 커밋 기록이 필요하시면 `git init` 후 초기 커밋을 생성해 드릴 수 있습니다.
+
+실행 환경에서 시도한 작업 흐름
+
+1. Git 초기화 & 원격 설정
+  - git init → 로컬 저장소 생성
+  - git remote add origin https://github.com → 초기 원격 주소 지정 (호스트만)
+2. 브랜치 이름 변경
+  - git branch -M main → master → main 로 변경
+3. 목표 폴더·파일 준비
+  - mkdir -Force "과제/13주차" → 폴더 생성
+  - Copy-Item …pillcheck_mvp_report.md → 과제/13주차/ → 보고서 복사
+4. 커밋
+  - git add . → 전체 스테이징
+  - git commit -m "Add PillCheck MVP report for assignment week 13" → 커밋 생성 (해시 f4439c35…)
+5. 원격 URL 교체
+  -git remote set-url origin https://github.com/hyeongkyu-123/homework.git (레포지토리명을 homework 로 변경)
+6. 푸시 시도
+git push -u origin main
+
+  발생한 오류
+단계	오류 메시지	원인(추정)
+원격 URL 설정 (step 5)	remote: Repository not found.	homework 레포지토리가 GitHub에 아직 생성되지 않음 또는 비공개라 인증이 필요함
+푸시 (step 6)	fatal: unable to access 'https://github.com/...': Could not resolve host: github.com	초기 git remote add origin https://github.com 로 인해 호스트만 지정돼 DNS 해석 실패
+이후 푸시 (after URL fix)	remote: Repository not found.	실제 레포지토리 존재 여부/접근 권한 문제
+
+  재개를 위한 조건
+1. 레포지토리 생성 – GitHub 웹 UI에서 hyeongkyu-123/homework 레포지토리를 만든다 (공개·비공개 모두 가능).
+2. 접근 권한 확보 – 비공개 레포지토리라면 인증 토큰/SSH 키 등을 로컬에 설정 (git config --global credential.helper store 등).
+3. 원격 URL 확인 – git remote -v 로 현재 URL이 https://github.com/hyeongkyu-123/homework.git 인지 확인하고, 필요 시 다시 git remote set-url origin <URL> 실행한다.
